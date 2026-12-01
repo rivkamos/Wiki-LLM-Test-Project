@@ -1,0 +1,14 @@
+{
+  "roof": {
+    "title": "תחזוקת הגג",
+    "sources": ["roof/*.md", "meetings/2026-01-05-meeting.md", "*.md"]
+  },
+  "elevator": {
+    "title": "שירות המעלית",
+    "sources": ["elevator/*.md", "meetings/2026-01-05-meeting.md"]
+  },
+  "cleaning": {
+    "title": "ניקיון הבניין",
+    "sources": ["cleaning/*.md"]
+  }
+}
