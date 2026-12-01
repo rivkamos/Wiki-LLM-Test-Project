@@ -27,3 +27,14 @@ python wiki.py ask "האם המרזב כבר הוחלף?"
 גג הוא ברירת המחדל של `build` ושל `ask`. אפשר לשאול גם על סמך דפי הדוגמה המצורפים לפני בנייה מחדש.
 
 כדי להוסיף נושא, מוסיפים לו מקורות תחת `raw/` ורשומה ב־`topics.json`, ומריצים `build` עם שם הנושא. לבנייה מחדש של כל הנושאים מריצים `build all`.
+
+## Open Knowledge Format
+
+תיקיית [`wiki/`](wiki/) היא חבילת [OKF 0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md). בראש האינדקס מופיעה גרסת המפרט, ובראש כל דף ידע מופיעים סוג הדף, הכותרת וקישורים למקורות ב־GitHub. המקורות עצמם נשמרים ב־`raw/`, מחוץ לחבילה.
+
+בכל בנייה פייתון מוסיפה את המטא־דאטה לפי הנושא והקבצים שנשלחו למודל. אפשר לבדוק את החבילה מול המפרט בעזרת סקריפט הוולידציה של OKF. להרצה מתוך תיקיית הפרויקט:
+
+```bash
+git clone https://github.com/open-knowledge-format/open-knowledge-format.git ../okf-spec
+python ../okf-spec/skills/okf-generate/scripts/validate.py --strict wiki
+```

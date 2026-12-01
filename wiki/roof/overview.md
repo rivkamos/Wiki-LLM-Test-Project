@@ -1,3 +1,11 @@
+---
+type: Maintenance Overview
+title: תחזוקת הגג
+sources:
+- resource: https://github.com/rivkamos/Wiki-LLM-Test-Project/blob/main/raw/meetings/2026-01-05-meeting.md
+- resource: https://github.com/rivkamos/Wiki-LLM-Test-Project/blob/main/raw/roof/2026-01-20-contractor.md
+---
+
 # תחזוקת הגג
 
 ## מה אושר

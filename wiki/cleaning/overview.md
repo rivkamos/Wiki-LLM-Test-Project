@@ -1,3 +1,10 @@
+---
+type: Maintenance Overview
+title: ניקיון הבניין
+sources:
+- resource: https://github.com/rivkamos/Wiki-LLM-Test-Project/blob/main/raw/cleaning/2026-01-18-service-update.md
+---
+
 # ניקיון הבניין
 
 ## מה אושר
