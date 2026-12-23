@@ -12,7 +12,7 @@
 
 ## הרצה
 
-נדרשים Python 3.9 ומעלה, מפתח OpenAI API במשתנה הסביבה `OPENAI_API_KEY` ושם מודל הזמין בחשבון במשתנה `WIKI_MODEL`. הפקודה `build` שולחת למודל את המקורות כדי לגלות קטגוריות, ואז בונה כל דף לפי המקורות ששויכו לו. הפקודה `ask` שולחת את השאלה ואת דפי הידע הזמינים למודל בקריאה אחת.
+נדרשים Python 3.9 ומעלה, מפתח OpenAI API במשתנה הסביבה `OPENAI_API_KEY` ושם מודל התומך ב־Structured Outputs ב־Responses API במשתנה `WIKI_MODEL`. הפקודה `build` שולחת למודל את המקורות כדי לגלות קטגוריות, ואז בונה כל דף לפי המקורות ששויכו לו. הפקודה `ask` שולחת את השאלה ואת דפי הידע הזמינים למודל בקריאה אחת.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -36,3 +36,21 @@ python wiki.py ask "מה עדיין פתוח בתחזוקת הבניין?"
 git clone https://github.com/open-knowledge-format/open-knowledge-format.git ../okf-spec
 python ../okf-spec/skills/okf-generate/scripts/validate.py --strict wiki
 ```
+
+## מה הספריות עושות בבנייה
+
+- [OpenAI SDK ו־Pydantic](https://developers.openai.com/api/docs/guides/structured-outputs) מגדירים את מבנה התכנית באמצעות `WikiPlan`. הקריאה `responses.parse` מחזירה נושאים עם מזהה, כותרת ורשימת מקורות. הקוד בודק שאין מזהים כפולים ושרשימת המקורות תואמת בדיוק לקבצים שהתקבלו.
+- [python-frontmatter](https://github.com/eyeseast/python-frontmatter) קוראת וכותבת את כותרות ה־YAML של הדפים והאינדקס. שדות נוספים נשמרים בבנייה חוזרת.
+- ההנחיות ב־`AGENTS.md` קובעות איך לסכם החלטות, ביצוע ומשימות פתוחות. פקודת `build` עדיין בונה את כל הדפים מחדש.
+
+להרצת הבדיקות ללא מפתח וללא קריאה לרשת מריצים `python -m unittest discover -s tests -v`.
+
+## הדגמה חלופית עם סוכן מוכן
+
+אפשר להדגים את [karpathy-llm-wiki](https://github.com/Astro-Han/karpathy-llm-wiki) בתיקייה נפרדת עם עותק של `raw/`. זהו Skill לסוכן תכנות עם מוסכמות דפים משלו. הוא אינו תלות של הקוד כאן ואין להניח שיפיק את אותו מבנה OKF.
+
+מתוך תיקיית ההדגמה מתקינים לפי הוראות הפרויקט באמצעות `npx add-skill Astro-Han/karpathy-llm-wiki`. בוחרים בהתקנה מקומית לפרויקט ומנסים את שלוש הבקשות הבאות.
+
+1. קרא את מסמכי הוועד מתוך `raw/` ובנה מהם ויקי בעברית עם הפניות למקורות.
+2. מה אושר לגבי המעלית ומה עדיין פתוח? צרף מקור לכל טענה.
+3. בדוק את הוויקי וחפש קישורים שבורים וסתירות בין החלטות לביצוע.
