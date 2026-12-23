@@ -195,13 +195,21 @@ def ask(question: str, topics: list[str]) -> None:
 
 
 def main() -> None:
+    # יצירת מפרש הארגומנטים משורת הפקודה.
     parser = argparse.ArgumentParser()
+    # הגדרת תת-פקודות: חובה לבחור פקודה, ושמה יישמר ב-args.command.
     commands = parser.add_subparsers(dest="command", required=True)
+    # רישום הפקודה build לבניית הוויקי.
     build_parser = commands.add_parser("build")
+    # הוספת ארגומנט אופציונלי שמקבל רק all.
     build_parser.add_argument("topic", nargs="?", choices=["all"])
+    # רישום הפקודה ask לשאילת שאלות.
     ask_parser = commands.add_parser("ask")
+    # הוספת ארגומנט אופציונלי לבחירת נושא מסוים.
     ask_parser.add_argument("topic", nargs="?")
+    # הגדרת השאלה כארגומנט חובה.
     ask_parser.add_argument("question")
+    # קריאת הארגומנטים מהטרמינל ושמירתם ב-args.
     args = parser.parse_args()
 
     if args.command == "build":
